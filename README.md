@@ -132,8 +132,8 @@ the paper gives a proof that needs no program.
 | Theorem 6.3 | proof | `scripts/formulas.py` (misprint check) | `bounds_all` (`Uniform`) |
 | Corollary 6.4 | proof | `scripts/formulas.py` (misprint check) | `relative_error_two` (`Slope`) |
 | Theorem A.1 | proof | | `size_ge_linear` (`LinearBound`) |
-| Figure 3, part of a certificate | illustration | `certificates/small/n5d2.json.gz` | `size_ge_five` |
-| Table 4, seventeen prices and leaf counts | certificates | `certificates/`, both checkers | `c(5,2)` only |
+| Figure B.1, part of a certificate | illustration | `certificates/small/n5d2.json.gz` | `size_ge_five` |
+| Table B.1, seventeen prices and leaf counts | certificates | `certificates/`, both checkers | `c(5,2)` only |
 | Appendix B, 21 minima by direct enumeration | exhaustive search | `scripts/exhaustive_minima.py` | not formalized |
 
 `exhaustive_minima.py` searches all multigraphs, using the reductions of Lemma 3.3 that are described in
@@ -146,7 +146,7 @@ The paper as a whole is not formalized. In particular, Lean contains none of the
 - the price `c(n,d)` as a minimum, Proposition 4.1 and the limit as `f` grows;
 - the reduction to star forests for general `n` and the case trees for `n ≥ 6`. The lower bounds of Theorem 5.1 for
   `6 ≤ n ≤ 9` and `f ≥ 2` therefore depend on the two checkers;
-- the certified values of Table 4 other than `c(5,2)`;
+- the certified values of Table B.1 other than `c(5,2)`;
 - Proposition 5.10 and Remark 5.11;
 - Table 1 and the exhaustive search of Appendix B.
 
