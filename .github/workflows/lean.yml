@@ -13,4 +13,4 @@ jobs:
   lean:
     uses: SZabolotnii/lean-ci/.github/workflows/lean.yml@v1
     with:
-      roots: "Supplement"
+      roots: "ExactDiagnosis"

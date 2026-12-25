@@ -1,0 +1,40 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Certificates, Python checker
+        run: |
+          python3 -B checkers/run_price.py | cmp - expected/prices_small.json
+          python3 -B checkers/run_price.py certificates/large | cmp - expected/prices_large.json
+      - name: Certificates, C checker
+        run: |
+          cc -O2 -o check_price checkers/check_price.c
+          for f in certificates/small/*.json.gz; do gzip -dc "$f" | ./check_price; done
+          for f in certificates/large/*.json.xz; do xz -dc "$f" | ./check_price; done
+      - name: Damaged certificates are rejected
+        run: python3 -B scripts/negative_control.py
+      - name: Finite checks
+        run: |
+          python3 -B scripts/assumptions.py
+          python3 -B scripts/six_agents.py
+          python3 -B scripts/formulas.py
+          python3 -B scripts/five_agents.py | cmp - expected/five_agents.json
+          python3 -B scripts/exhaustive_minima.py | cmp - expected/exhaustive_minima.json
+      - name: Tests
+        run: python3 -B -m unittest discover -s tests
