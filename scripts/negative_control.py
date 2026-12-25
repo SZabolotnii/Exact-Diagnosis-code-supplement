@@ -30,7 +30,7 @@ def damaged(original):
     c = json.loads(original)
     first_leaf(c["trees"][0])["y"][0][1] += 1000
     yield "a wrong multiplier", compact(c)
-    yield "a repeated pair", original.decode().replace('"01":', '"01":"0","01":', 1)
+    yield "a repeated pair", original.decode().replace('"01":', '"01":"1","01":', 1)
 
 
 def main():

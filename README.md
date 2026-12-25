@@ -45,7 +45,7 @@ line `REJECTED ...` and exit code 1.
 
 ```
 python3 -B checkers/run_price.py | cmp - expected/prices_small.json                      # about 1 s
-python3 -B checkers/run_price.py certificates/large | cmp - expected/prices_large.json   # about 1 min
+python3 -B checkers/run_price.py certificates/large | cmp - expected/prices_large.json   # 1 to 4 min
 ```
 
 Certificates, second checker. It reads one certificate and prints `n d price leaves`, for example `5 2 14/3 14`.
@@ -57,7 +57,7 @@ for f in certificates/small/*.json.gz; do gzip -dc "$f" | ./check_price || echo 
 for f in certificates/large/*.json.xz; do xz -dc "$f" | ./check_price || echo "FAILED $f"; done
 ```
 
-The two large files take about 10 s each, the other fifteen less than 1 s together.
+The two large files take about 10 s each, the other fifteen about 1 s together.
 
 Negative control: both checkers must reject a certificate with a missing case, a wrong multiplier or a repeated pair.
 The last line is `all damaged certificates rejected`.
@@ -73,7 +73,7 @@ python3 -B scripts/assumptions.py                                               
 python3 -B scripts/six_agents.py                                                         # < 1 s
 python3 -B scripts/formulas.py                                                           # < 1 s
 python3 -B scripts/five_agents.py | cmp - expected/five_agents.json                      # < 1 s
-python3 -B scripts/exhaustive_minima.py | cmp - expected/exhaustive_minima.json          # about 20 s, 4 processes
+python3 -B scripts/exhaustive_minima.py | cmp - expected/exhaustive_minima.json          # 20 to 50 s, 4 processes
 ```
 
 Expected output of the first three:
@@ -85,7 +85,7 @@ Expected output of the first three:
 `python3 -B scripts/six_agents.py --break` removes one copy from the scheme. It must print a counterexample
 (`FAIL at case 201: ...`) and exit with code 1.
 
-Tests (16 tests, `OK`, about 20 s):
+Tests (16 tests, `OK`, 20 to 35 s):
 
 ```
 python3 -B -m unittest discover -s tests
