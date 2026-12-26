@@ -1,7 +1,7 @@
 import ExactDiagnosis.Gluing
 
 /-!
-# Corollary 6.4 and the limit of Theorem 4.3
+# Corollary 6.4 and the limit of Theorem 4.4
 
 * `size_ge_all_pairs`: average over matchings with `L ≥ k` pairs instead of exactly `k`.
 * `relative_error_two`: for `f ≥ 1` the relative error of Corollary 6.4 is at most `2 (k - 1) / n`.
@@ -240,7 +240,7 @@ lemma M_le_copies (hd : 2 ≤ d) {m : ℕ} (hm : d ≤ m) {q : ℕ} (hq : 1 ≤ 
       _ ≤ _ := h2
       _ ≤ _ := by linarith
 
-/-- **Theorem 4.3, existence of the limit.** For fixed `d ≥ 2` and `f` the ratio `M(n, d, f) / (n - 1)`
+/-- **Theorem 4.4, existence of the limit.** For fixed `d ≥ 2` and `f` the ratio `M(n, d, f) / (n - 1)`
 converges, and its limit is the infimum over all `n > d`. -/
 theorem exists_slope (hd : 2 ≤ d) (f : ℕ) : ∃ c : ℝ,
     Filter.Tendsto (fun n : ℕ => (M n d f : ℝ) / (n - 1)) Filter.atTop (nhds c) ∧

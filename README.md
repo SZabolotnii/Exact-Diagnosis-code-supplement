@@ -117,13 +117,14 @@ the paper gives a proof that needs no program.
 | Theorem 3.2, criterion (∗) | proof | | `exact_iff`, `exact_iff_sufficient` (`Criterion`) |
 | Lemma 3.3(c)–(e) | proof | | `Star.heavy_pair` (`Criterion`), `M_succ_le` (`Attach`), `Exact.glue` (`Gluing`) |
 | Example 4.2, `M(6,4,2) = 29` | from Theorem 6.2 | `scripts/formulas.py` | `M_eq_cost` (`SurplusTwo`) |
-| Theorem 4.3, limit in `n` | proof | | `exists_slope` (`Slope`), `slope_one` (`Attach`) |
+| Proposition 4.3, rounding is eventually periodic | proof | | not formalized |
+| Theorem 4.4, limit in `n` | proof | | `exists_slope` (`Slope`), `slope_one` (`Attach`) |
 | Theorem 5.1, `n = 3` | proof | | `M_boundary` (`SurplusOne`) |
 | Theorem 5.1, `n = 4` | proof | | `M_eq_cost` (`SurplusTwo`) |
-| Theorem 5.1, `n = 5`; Proposition 5.5 | proof and finite check | `scripts/five_agents.py` | `M_five` (`Criterion`) |
-| Theorem 5.1, `6 ≤ n ≤ 9`, upper bound; Proposition 5.6, Algorithm 1 | finite check | `scripts/six_agents.py` | `M_two_labels_le` (`Gluing`) |
+| Theorem 5.1, `n = 5`; Proposition 5.5 | proof | `scripts/five_agents.py` (independent check) | `M_five` (`Criterion`) |
+| Theorem 5.1, `6 ≤ n ≤ 9`, upper bound; Proposition 5.6 | proof | `scripts/six_agents.py` (Algorithm 1, independent check) | `M_two_labels_le` (`Gluing`) |
 | Theorem 5.1, `6 ≤ n ≤ 9`, lower bound; Proposition 5.3 | computer-assisted | `certificates/`, both checkers (`n6d2`, `n7d2`, `n8d2`, `n9d2`) | not formalized |
-| Proposition 5.2, `c(3,2)`, `c(4,2)`, `c(5,2)` | proof | `certificates/`, both checkers (`n3d2`, `n4d2`, `n5d2`) | `c(5,2)` only, in `size_ge_five` (`Criterion`) |
+| Proposition 5.2, `c(3,2)`, `c(4,2)`, `c(5,2)` | proof | `certificates/`, both checkers (`n3d2`, `n4d2`, `n5d2`) | integer bounds only, for `n = 5`: `size_ge_five`, `M_five` (`Criterion`) |
 | Table 2, values of `M(n,2,f)` | from Theorem 5.1 | `scripts/formulas.py` (formulas against `⌈c(n,2)t⌉`) | as for Theorem 5.1 |
 | Theorem 5.7, one loss | proof | | `size_ge`, `M_two_labels` (`OneLoss`) |
 | Section 5.4, `M(4,2,1) = 8`, `M(5,2,1) = 10` | stated | `scripts/exhaustive_minima.py` | `M_eq_cost`, `M_five` |
@@ -133,7 +134,7 @@ the paper gives a proof that needs no program.
 | Corollary 6.4 | proof | `scripts/formulas.py` (misprint check) | `relative_error_two` (`Slope`) |
 | Theorem A.1 | proof | | `size_ge_linear` (`LinearBound`) |
 | Figure B.1, part of a certificate | illustration | `certificates/small/n5d2.json.gz` | `size_ge_five` |
-| Table B.1, seventeen prices and leaf counts | certificates | `certificates/`, both checkers | `c(5,2)` only |
+| Table B.1, seventeen prices and leaf counts | certificates | `certificates/`, both checkers | integer bounds only, for `n = 5`, `d = 2`: `size_ge_five`, `M_five` |
 | Appendix B, 21 minima by direct enumeration | exhaustive search | `scripts/exhaustive_minima.py` | not formalized |
 
 `exhaustive_minima.py` searches all multigraphs, using the reductions of Lemma 3.3 that are described in
@@ -143,16 +144,15 @@ the paper gives a proof that needs no program.
 
 The paper as a whole is not formalized. In particular, Lean contains none of the following:
 
-- the price `c(n,d)` as a minimum, Proposition 4.1 and the limit as `f` grows;
+- the price `c(n,d)` as a minimum, Propositions 4.1 and 4.3 and the limit as `f` grows;
 - the reduction to star forests for general `n` and the case trees for `n ≥ 6`. The lower bounds of Theorem 5.1 for
   `6 ≤ n ≤ 9` and `f ≥ 2` therefore depend on the two checkers;
-- the certified values of Table B.1 other than `c(5,2)`;
+- the certified values of Table B.1. For `n = 5` and `d = 2` Lean proves the integer bounds `14(f + 1) ≤ 3M` and the exact `M`;
+  the step to `c(5,2) = 14/3` uses Proposition 4.1;
 - Proposition 5.10 and Remark 5.11;
 - Table 1 and the exhaustive search of Appendix B.
 
 Conjectures 5.8 and 5.9 are open. A formal proof says nothing about whether the model is adequate.
-
-The random search mentioned in Section 5.4, which the paper does not use anywhere, is not included.
 
 The Lean sources also contain statements that the paper does not use: the local criterion for arbitrary compatibility
 tests, further bounds (`GeneralBounds.lean`), and an example showing that a stronger statement without losses is false
