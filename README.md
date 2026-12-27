@@ -72,6 +72,7 @@ Finite checks:
 python3 -B scripts/assumptions.py                                                        # < 1 s
 python3 -B scripts/six_agents.py                                                         # < 1 s
 python3 -B scripts/formulas.py                                                           # < 1 s
+python3 -B scripts/binary_blocking.py                                                    # < 1 s
 python3 -B scripts/five_agents.py | cmp - expected/five_agents.json                      # < 1 s
 python3 -B scripts/exhaustive_minima.py | cmp - expected/exhaustive_minima.json          # 20 to 50 s, 4 processes
 ```
@@ -81,6 +82,7 @@ Expected output of the first three:
 - `assumptions.py` prints five rows with the values 6, `none with multiplicities up to 4`, 5, 4, 3.
 - `six_agents.py` prints `1984 cases, 0 failures; total multiplicity 11q + 6r`.
 - `formulas.py` prints three lines that report agreement and exits with code 0.
+- `binary_blocking.py` prints five lines confirming the equivalence for (3,2,1), (3,2,2), (4,2,1), the constructions for 3 <= n <= 16, and the overhead identity for 6 <= n <= 100, and exits with code 0.
 
 `python3 -B scripts/six_agents.py --break` removes one copy from the scheme. It must print a counterexample
 (`FAIL at case 201: ...`) and exit with code 1.
@@ -128,6 +130,7 @@ the paper gives a proof that needs no program.
 | Table 2, values of `M(n,2,f)` | from Theorem 5.1 | `scripts/formulas.py` (formulas against `⌈c(n,2)t⌉`) | as for Theorem 5.1 |
 | Theorem 5.7, one loss | proof | | `size_ge`, `M_two_labels` (`OneLoss`) |
 | Section 5.4, `M(4,2,1) = 8`, `M(5,2,1) = 10` | stated | `scripts/exhaustive_minima.py` | `M_eq_cost`, `M_five` |
+| Proposition 5.12, binary blocking vs exact diagnosis | proof | `scripts/binary_blocking.py` (independent check) | not formalized |
 | Theorem 6.1 | proof | | `M_boundary`, `boundary_unique` (`SurplusOne`) |
 | Theorem 6.2 | proof | | `M_eq_cost` (`SurplusTwo`) |
 | Theorem 6.3 | proof | `scripts/formulas.py` (misprint check) | `bounds_all` (`Uniform`) |
@@ -149,7 +152,7 @@ The paper as a whole is not formalized. In particular, Lean contains none of the
   `6 ≤ n ≤ 9` and `f ≥ 2` therefore depend on the two checkers;
 - the certified values of Table B.1. For `n = 5` and `d = 2` Lean proves the integer bounds `14(f + 1) ≤ 3M` and the exact `M`;
   the step to `c(5,2) = 14/3` uses Proposition 4.1;
-- Proposition 5.10 and Remark 5.11;
+- Propositions 5.10 and 5.12, and Remark 5.11;
 - Table 1 and the exhaustive search of Appendix B.
 
 Conjectures 5.8 and 5.9 are open. A formal proof says nothing about whether the model is adequate.

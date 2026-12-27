@@ -34,6 +34,7 @@ jobs:
           python3 -B scripts/assumptions.py
           python3 -B scripts/six_agents.py
           python3 -B scripts/formulas.py
+          python3 -B scripts/binary_blocking.py
           python3 -B scripts/five_agents.py | cmp - expected/five_agents.json
           python3 -B scripts/exhaustive_minima.py | cmp - expected/exhaustive_minima.json
       - name: Tests
